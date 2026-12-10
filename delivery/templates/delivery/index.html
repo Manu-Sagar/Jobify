@@ -1,0 +1,29 @@
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Jobify welcome page</title>
+        {% load static %}
+        <link rel="stylesheet" href="{% static 'style.css' %}">
+    </head>
+
+    <body>
+        <h1 class="welcome-heading">Welcome to jobify</h1>
+
+        <p class="welcome-description">
+            Where you meet your first job
+        </p>
+
+        <h5 class="welcome-user-heading">
+            If new User:
+        </h5>
+
+        <a class="welcome-link" href="open_signup">SignUp</a>
+
+        <h5 class="welcome-user-heading">
+            Already a user:
+        </h5>
+
+        <a class="welcome-link" href="open_signin">SignIn</a>
+    </body>
+</html>

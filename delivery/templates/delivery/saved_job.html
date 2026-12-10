@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saved Jobs | Jobify</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+    <div class="nav-bar">
+        <div>
+            <h3 class="nav-title">Saved Jobs (Bookmarks)</h3>
+            <small class="candidate-name">Candidate: {{ username }}</small>
+        </div>
+        <div class="nav-links">
+            <a href="{% url 'job_seeker_home' username %}" class="btn-nav">BACK TO JOB LISTINGS</a>
+            <a href="#" class="btn-nav">MY APPLICATIONS</a>
+            <a href="{% url 'signout' %}" class="btn-nav logout-btn">LOG OUT</a>
+        </div>
+    </div>
+
+    <h3 class="saved-jobs-heading">Bookmarked Job Notifications ({{ saved_job|length }})</h3>
+
+    <table class="saved-jobs-table">
+        <thead>
+            <tr>
+                <th>Job Title & Company</th>
+                <th>Logo</th>
+                <th>Role & Location</th>
+                <th>Employment Type</th>
+                <th>Salary Package</th>
+                <th>Status</th>
+                <th>Operations</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for entry in saved_job %}
+                <tr>
+                    <td>
+                        <strong>{{ entry.job.job_title }}</strong><br>
+                        <span class="company-name">{{ entry.job.company_name }}</span>
+                    </td>
+                    <td class="logo-cell">
+                        <img src="{{ entry.job.company_logo }}" class="logo-thumb" alt="Company logo">
+                    </td>
+                    <td>
+                        <strong>{{ entry.job.job_role }}</strong><br>
+                        <small>{{ entry.job.job_location }}</small>
+                    </td>
+                    <td>
+                        <span class="badge {% if entry.job.employment_type == 'Full-Time' %}badge-fulltime{% elif entry.job.employment_type == 'Internship' %}badge-internship{% else %}badge-parttime{% endif %}">
+                            {{ entry.job.employment_type }}
+                        </span>
+                    </td>
+                    <td>
+                        <strong>{{ entry.job.salary_package }}</strong>
+                    </td>
+                    <td>
+                        <span class="badge {% if entry.job.job_status == 'Active' %}badge-active{% else %}badge-closed{% endif %}">
+                            {{ entry.job.job_status }}
+                        </span>
+                    </td>
+                    <td class="operations-cell">
+                        <a href="{% url 'job_details' entry.job.id username %}" class="btn">
+                            View Details
+                        </a>
+                        <br>
+                        <a href="#" class="btn btn-success">
+                            Apply Now
+                        </a>
+                        <br>
+                        <a href="{% url 'remove_saved_job' entry.id username %}" class="btn btn-danger">
+                            Remove
+                        </a>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="7" class="empty-saved-jobs">
+                        You have not bookmarked any jobs yet. <a href="{% url 'job_seeker_home' username %}">Browse jobs to save</a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% if saved_job %}
+    <div class="review-section">
+        <form action="#" method="get" class="review-form">
+            <button type="submit" class="btn btn-success review-btn">
+                Review & Apply to All Saved Jobs ({{ saved_job|length }})
+            </button>
+        </form>
+    </div>
+    {% endif %}
+</body>
+</html>

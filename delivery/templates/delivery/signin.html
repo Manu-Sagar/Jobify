@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In | Jobify</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body class="signin-body">
+
+    <form class="signin-form" action="{% url 'signin' %}" method="POST">
+        {% csrf_token %}
+
+        <h2 class="signin-heading">Sign In</h2>
+
+        <label class="signin-label">Username:</label>
+        <input class="signin-input" type="text" name="username"
+               placeholder="Enter your username" required>
+
+        <label class="signin-label">Password:</label>
+        <input class="signin-input" type="password" name="password"
+               placeholder="Enter your password" required>
+
+        <div class="signin-buttons">
+            <button class="signin-submit" type="submit">Submit</button>
+            <button class="signin-reset" type="reset">Cancel</button>
+        </div>
+
+    </form>
+
+</body>
+</html>

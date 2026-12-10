@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | Jobify</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body class="signup-body">
+
+    <!-- Signup Form -->
+    <form class="signup-form" action="{% url 'signup' %}" method="post">
+        {% csrf_token %}
+
+        <h1 class="signup-heading">Create Account</h1>
+        <p class="signup-subtitle">Join Jobify and explore new opportunities!</p>
+
+        <label class="signup-label" for="name">Name</label>
+        <input class="signup-input" type="text" id="name" name="username"
+               placeholder="Enter your name" required>
+
+        <label class="signup-label" for="password">Password</label>
+        <input class="signup-input" type="password" id="password" name="password"
+               placeholder="Enter your password" required>
+
+        <label class="signup-label" for="email">Email</label>
+        <input class="signup-input" type="email" id="email" name="email"
+               placeholder="Enter your email" required>
+
+        <label class="signup-label" for="ph_no">Phone Number</label>
+        <input class="signup-input" type="number" id="ph_no" name="mobile"
+               placeholder="Enter your phone number"
+               pattern="[0-9]{10}" maxlength="10" required>
+
+        <label class="signup-label" for="address">Address</label>
+        <textarea class="signup-textarea" id="address" name="address"
+                  placeholder="Enter your address"
+                  rows="2" required></textarea>
+
+        <div class="signup-buttons">
+            <button class="signup-submit" type="submit">Create Account</button>
+            <button class="signup-reset" type="reset">Reset</button>
+        </div>
+
+    </form>
+
+</body>
+</html>

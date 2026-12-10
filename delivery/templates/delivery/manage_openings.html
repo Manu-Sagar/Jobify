@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ job.job_title }} | Openings & Applicants</title>
+
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body class="manageopen-body">
+
+    <!-- Page Header -->
+    <div class="manageopen-header">
+        <h2>{{ job.job_title }} - {{ job.company_name }}</h2>
+        <p>Manage job details, additional openings, and candidate applications</p>
+    </div>
+
+    <!-- Navigation -->
+    <div class="manageopen-navigation">
+        <a href="{% url 'open_update_job' job.id %}">EDIT THIS JOB</a>
+        <a href="{% url 'show_job' %}">ALL POSTED JOBS</a>
+        <a href="{% url 'admin_home' %}">ADMIN DASHBOARD</a>
+    </div>
+
+    <!-- Candidate Applications -->
+    <div class="manageopen-section">
+
+        <h3>Candidate Applications ({{ applications|length }})</h3>
+
+        <div class="manageopen-table-wrapper">
+            <table class="manageopen-table">
+                <thead>
+                    <tr>
+                        <th>Applicant</th>
+                        <th>Email</th>
+                        <th>Mobile</th>
+                        <th>Location</th>
+                        <th>Applied Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for app in applications %}
+                        <tr>
+                            <td><strong>{{ app.user.username }}</strong></td>
+                            <td>{{ app.applicant_email|default:app.user.email }}</td>
+                            <td>{{ app.applicant_mobile|default:app.user.mobile }}</td>
+                            <td>{{ app.applicant_address|default:app.user.address }}</td>
+                            <td>{{ app.applied_at|date:"M d, Y" }}</td>
+                            <td>
+                                <span class="manageopen-badge manageopen-active">
+                                    {{ app.status }}
+                                </span>
+                            </td>
+                        </tr>
+
+                    {% empty %}
+                        <tr>
+                            <td colspan="6" class="manageopen-empty">
+                                No applications received for this job yet.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <!-- Additional Openings -->
+    <div class="manageopen-section">
+
+        <h3>Specialized Openings / Team Tracks</h3>
+
+        <div class="manageopen-table-wrapper">
+            <table class="manageopen-table">
+                <thead>
+                    <tr>
+                        <th>Track / Role</th>
+                        <th>Image</th>
+                        <th>Description</th>
+                        <th>Base Package</th>
+                        <th>Remote Friendly</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in itemList %}
+                        <tr>
+                            <td><strong>{{ item.name }}</strong></td>
+
+                            <td>
+                                <img src="{{ item.picture }}"
+                                     class="manageopen-logo"
+                                     alt="Role image">
+                            </td>
+
+                            <td>{{ item.description }}</td>
+
+                            <td>₹{{ item.price }}</td>
+
+                            <td>
+                                <span class="manageopen-badge {% if item.vegeterian %}manageopen-active{% else %}manageopen-parttime{% endif %}">
+                                    {{ item.vegeterian|yesno:"Yes,No" }}
+                                </span>
+                            </td>
+                        </tr>
+
+                    {% empty %}
+                        <tr>
+                            <td colspan="5" class="manageopen-empty">
+                                No additional tracks added. You can add one below.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <!-- Add New Opening -->
+    <div class="manageopen-section">
+
+        <h3>Add New Team Track / Opening</h3>
+
+        <form class="manageopen-form"
+              action="{% url 'add_job_openings' job.id %}"
+              method="post">
+
+            {% csrf_token %}
+
+            <div class="manageopen-form-grid">
+
+                <div class="manageopen-form-group">
+                    <label for="name">Track / Sub-Role Title</label>
+                    <input type="text" id="name" name="name"
+                           placeholder="e.g. Core API Team / Lead Track" required>
+                </div>
+
+                <div class="manageopen-form-group">
+                    <label for="price">Starting Package / Budget (₹)</label>
+                    <input type="number" id="price" name="price"
+                           step="1000" min="0"
+                           placeholder="e.g. 900000" required>
+                </div>
+
+                <div class="manageopen-form-group manageopen-full-width">
+                    <label for="description">Track Responsibilities & Requirements</label>
+                    <textarea id="description" name="description"
+                              placeholder="Describe track responsibilities..."
+                              required></textarea>
+                </div>
+
+                <div class="manageopen-checkbox">
+                    <input type="checkbox" id="vegeterian" name="vegeterian">
+                    <label for="vegeterian">Remote Work Permitted</label>
+                </div>
+
+                <div class="manageopen-form-group manageopen-full-width">
+                    <label for="picture">Track Image URL</label>
+                    <input type="url" id="picture" name="picture"
+                           value="{{ job.company_logo }}"
+                           placeholder="Enter image URL">
+                </div>
+
+                <button type="submit" class="manageopen-submit">
+                    Add Track / Opening
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</body>
+</html>
